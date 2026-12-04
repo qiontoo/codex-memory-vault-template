@@ -169,7 +169,9 @@ function Protect-Snippet([string]$Text) {
     $safe = $safe -replace '(?i)\b(password|passwd|token|secret|api[_-]?key|authorization)\b\s*[:=]\s*[^\s,;]+', '$1=[REDACTED]'
     # 高熵兜底：长 base64/hex 串打码。排除 slug 形态（3 段以上连字符分隔），
     # 否则 `2026-07-10-copilot-removal-content-rules` 这类日期化文件名会被误判为密钥。
-    $safe = $safe -replace '\b(?=[A-Za-z0-9+/=_-]{32,}\b)(?=[A-Za-z0-9+/=_-]*[A-Za-z])(?=[A-Za-z0-9+/=_-]*\d)(?![A-Za-z0-9+/=_]*(?:-[A-Za-z0-9]+){3,}\b)[A-Za-z0-9+/=_-]+', '[REDACTED HIGH-ENTROPY]'
+    if ($safe -notmatch '^(?:[A-Za-z0-9._-]+/)+[A-Za-z0-9._-]+\.md$') {
+        $safe = $safe -replace '\b(?=[A-Za-z0-9+/=_-]{32,}\b)(?=[A-Za-z0-9+/=_-]*[A-Za-z])(?=[A-Za-z0-9+/=_-]*\d)(?![A-Za-z0-9+/=_]*(?:-[A-Za-z0-9]+){3,}\b)[A-Za-z0-9+/=_-]+', '[REDACTED HIGH-ENTROPY]'
+    }
     $safe = ($safe -replace '\s+', ' ').Trim()
     if ($safe.Length -gt 240) { $safe = $safe.Substring(0, 237) + '...' }
     return $safe
