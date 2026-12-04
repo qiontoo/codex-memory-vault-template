@@ -1,0 +1,6 @@
+# Normalize line endings; keep Markdown LF and PowerShell CRLF
+* text=auto
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.json text eol=lf
+*.yaml text eol=lf

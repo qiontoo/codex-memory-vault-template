@@ -1,0 +1,31 @@
+name: Memory quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memory-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Check repository secret boundary
+        shell: pwsh
+        run: .\scripts\test-repository-secrets.ps1
+
+      - name: Run memory verification
+        shell: pwsh
+        run: .\scripts\verify.ps1 -SkipSecrets

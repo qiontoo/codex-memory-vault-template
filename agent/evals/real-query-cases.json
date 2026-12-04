@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "real-ssh-prod",
+      "query": "prod-node SSH 带外恢复",
+      "keywords": ["prod-node", "SSH", "带外恢复"],
+      "expected": ["kb/example-remote-ssh.md"]
+    },
+    {
+      "id": "real-proxy-tun",
+      "query": "本机代理 TUN fake-ip 直连",
+      "keywords": ["TUN", "fake-ip", "内网直连"],
+      "expected": ["kb/example-network-proxy.md"]
+    },
+    {
+      "id": "real-gateway-health",
+      "query": "本机 API 网关 8080 healthz 巡检",
+      "keywords": ["127.0.0.1:8080", "healthz", "API 网关"],
+      "expected": ["kb/example-api-gateway.md"]
+    },
+    {
+      "id": "real-wsl-ip",
+      "query": "WSL2 IP 漂移 动态读取",
+      "keywords": ["WSL2", "hostname -I", "漂移"],
+      "expected": ["kb/example-local-dev.md"]
+    },
+    {
+      "id": "real-disk-cleanup",
+      "query": "系统盘清理 只读盘点 Get-PSDrive",
+      "keywords": ["系统盘分层清理", "只读盘点", "Get-PSDrive C"],
+      "expected": ["kb/example-disk-cleanup.md"]
+    },
+    {
+      "id": "real-root-cause",
+      "query": "自启反复失败 根因优先 SACL",
+      "keywords": ["根因优先于入口", "SACL", "可执行检查表"],
+      "expected": ["kb/principle-root-cause-first.md"]
+    },
+    {
+      "id": "real-kb-rules",
+      "query": "改知识库前必读规则 verify.ps1",
+      "keywords": ["知识库更新规则", "写前必读", "scripts/verify.ps1"],
+      "expected": ["agent/kb-update-rules.md"]
+    },
+    {
+      "id": "real-migration-task",
+      "query": "网关迁移任务 20 轮并发压测",
+      "keywords": ["20261204-gateway-plan", "声明式模板", "20 轮并发流式压测"],
+      "expected": ["tasks/20261204-gateway-plan.md"]
+    }
+  ]
+}

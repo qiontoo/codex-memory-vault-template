@@ -1,0 +1,44 @@
+# Obsidian per-user GUI state (changes constantly; no knowledge value)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# Local agent work state and evidence bundles
+.omo/
+
+# Obsidian plugin/theme runtime is reproducible and may contain local settings or credentials
+.obsidian/plugins/
+.obsidian/themes/
+
+# Generated health-check snapshots
+agent/last-health.json
+agent/last-health*.json
+agent/audit-score.json
+/agent/memory-eval-results.json
+/agent/last-maintenance.json
+
+# Quarantined recovery copies and raw JSON exports never belong in Git
+/raw/recovery/
+/raw/**/*.json
+*.md.bak-*
+
+# Credentials and private key material never belong in the vault repository
+.env
+.env.*
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secrets*.json
+
+# Optional plugin transient exports
+copilot-conversations/
+_debug_remotely_save/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+~$*
